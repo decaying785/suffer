@@ -5,7 +5,6 @@ local player = game:GetService("Players").LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local tweenService = game:GetService("TweenService")
 local userInputService = game:GetService("UserInputService")
-local runService = game:GetService("RunService")
 
 -- Create ScreenGui
 local screenGui = Instance.new("ScreenGui")
@@ -29,7 +28,7 @@ sufferText.Size = UDim2.new(0, 400, 0, 100)
 sufferText.Position = UDim2.new(0.5, -200, 0.5, -50)
 sufferText.BackgroundTransparency = 1
 sufferText.Text = "SUFFER"
-sufferText.TextColor3 = Color3.fromRGB(139, 0, 0) -- Dark red
+sufferText.TextColor3 = Color3.fromRGB(139, 0, 0)
 sufferText.TextStrokeTransparency = 0
 sufferText.TextStrokeColor3 = Color3.fromRGB(50, 0, 0)
 sufferText.Font = Enum.Font.GothamBold
@@ -127,7 +126,7 @@ korbloxBtn.BackgroundColor3 = Color3.fromRGB(100, 0, 0)
 korbloxBtn.Text = "Korblox"
 korbloxBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 korbloxBtn.Font = Enum.Font.GothamSemibold
-korbloxBtn.TextSize = 18)
+korbloxBtn.TextSize = 18
 korbloxBtn.BorderSizePixel = 0
 korbloxBtn.Parent = mainFrame
 
@@ -162,10 +161,9 @@ end
 local function applyKorblox(character)
     local leftLeg = character:FindFirstChild("Left Leg") or character:FindFirstChild("LeftLeg")
     if leftLeg then
-        leftLeft:Destroy()
+        leftLeg:Destroy()
     end
     
-    -- Create Korblox leg
     local korbloxLeg = Instance.new("Part")
     korbloxLeg.Name = "KorbloxLeftLeg"
     korbloxLeg.Size = Vector3.new(1, 2, 1)
@@ -175,7 +173,7 @@ local function applyKorblox(character)
     korbloxLeg.Parent = character
     
     local mesh = Instance.new("SpecialMesh")
-    mesh.MeshId = "rbxassetid://5596948381" -- Korblox mesh
+    mesh.MeshId = "rbxassetid://5596948381"
     mesh.TextureId = "rbxassetid://5596949115"
     mesh.Scale = Vector3.new(1.05, 1.05, 1.05)
     mesh.Parent = korbloxLeg
@@ -185,7 +183,7 @@ local function applyKorblox(character)
     weld.Part1 = korbloxLeg
     weld.C0 = CFrame.new(-0.5, -1.5, 0)
     weld.Parent = korbloxLeg
-    end
+end
 
 -- Button connections
 headlessBtn.MouseButton1Click:Connect(function()
@@ -210,8 +208,3 @@ userInputService.InputBegan:Connect(function(input, gameProcessed)
         mainFrame.Visible = guiVisible
     end
 end)
-
--- Apply to current character if exists
-if player.Character then
-    -- Apply both
-end
